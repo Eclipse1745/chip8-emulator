@@ -19,8 +19,8 @@ int main(int argc, char **argv) {
 
   Platform platform("Chip-8 Emulator", windowWidth, windowHeight, SCREEN_WIDTH,
                     SCREEN_HEIGHT);
-  Chip8 chip8;
 
+  Chip8 chip8;
   chip8.initialize();
   chip8.LoadROM(romFilename);
 
@@ -38,10 +38,14 @@ int main(int argc, char **argv) {
     if (dt > cycleDelay) {
       lastCycleTime = currentTime;
 
-      chip8.Cycle();
+      for (int i = 0; i < 11; i++) {
+        chip8.Cycle();
+      }
 
+      chip8.TickTimers();
       platform.Update(chip8.video);
     }
   }
+
   return 0;
 }

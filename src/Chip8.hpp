@@ -14,6 +14,7 @@ public:
   void LoadROM(char const *filename);
   void initialize();
   void Cycle();
+  void TickTimers();
 
   // Opcodes
   void OP_00E0();

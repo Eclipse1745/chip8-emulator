@@ -416,12 +416,11 @@ void Chip8::Cycle() {
   pc += 2;
 
   ((*this).*(table[(opcode & 0xF000u) >> 12u]))();
+}
 
-  if (delayTimer > 0) {
+void Chip8::TickTimers() {
+  if (delayTimer > 0)
     --delayTimer;
-  }
-
-  if (soundTimer > 0) {
+  if (soundTimer > 0)
     --soundTimer;
-  }
 }
