@@ -8,7 +8,7 @@ public:
            int textureWidth, int textureHeight);
   ~Platform();
 
-  void Update(void const *buffer, int pitch);
+  void Update(void const *buffer);
   bool ProcessInput(uint8_t *keys);
 
 private:

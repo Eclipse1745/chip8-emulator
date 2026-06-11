@@ -23,8 +23,6 @@ int main(int argc, char **argv) {
   chip8.initialize();
   chip8.LoadROM(romFilename);
 
-  int videoPitch = sizeof(chip8.video[0]) * SCREEN_WIDTH;
-
   auto lastCycleTime = std::chrono::high_resolution_clock::now();
   bool quit = false;
 
@@ -41,7 +39,7 @@ int main(int argc, char **argv) {
 
       chip8.Cycle();
 
-      platform.Update(chip8.video, videoPitch);
+      platform.Update(chip8.video);
     }
   }
   return 0;

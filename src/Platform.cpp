@@ -16,7 +16,7 @@ Platform::~Platform() {
   CloseWindow();
 }
 
-void Platform::Update(void const *buffer, int pitch) {
+void Platform::Update(void const *buffer) {
   UpdateTexture(texture, buffer);
 
   BeginDrawing();
