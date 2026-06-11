@@ -78,7 +78,6 @@ private:
 
   typedef void (Chip8::*Chip8Func)();
 
-  // Declare the arrays (tables)
   Chip8Func table[0xF + 1];
   Chip8Func table0[0xE + 1];
   Chip8Func table8[0xE + 1];
