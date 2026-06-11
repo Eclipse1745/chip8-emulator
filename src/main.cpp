@@ -4,13 +4,14 @@
 #include <iostream>
 
 int main(int argc, char **argv) {
-  if (argc < 2) {
-    std::cerr << "Usage: " << argv[0] << " <ROM Filepath>\n";
+  if (argc < 4) {
+    std::cerr << "Usage: " << argv[0]
+              << " <video scale> <cycle delay> <ROM Filepath>\n";
     return 1;
   }
 
-  int VideoScale = std::stoi(argv[1]);
-  int cycleDelay = std::stoi(argv[2]);
+  const int VideoScale = std::stoi(argv[1]);
+  const int cycleDelay = std::stoi(argv[2]);
   char const *romFilename = argv[3];
 
   int windowWidth = SCREEN_WIDTH * VideoScale;
