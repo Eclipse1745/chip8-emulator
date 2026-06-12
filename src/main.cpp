@@ -6,13 +6,15 @@
 int main(int argc, char **argv) {
   if (argc < 4) {
     std::cerr << "Usage: " << argv[0]
-              << " <video scale> <cycle delay> <ROM Filepath>\n";
+              << " <video scale> <cycles per frame> <ROM Filepath>\n";
     return 1;
   }
 
   const int VideoScale = std::stoi(argv[1]);
-  const int cycleDelay = std::stoi(argv[2]);
+  const int cyclesPerFrame = std::stoi(argv[2]);
   char const *romFilename = argv[3];
+
+  const int cycleDelay = 1000 / 60;
 
   int windowWidth = SCREEN_WIDTH * VideoScale;
   int windowHeight = SCREEN_HEIGHT * VideoScale;
@@ -38,7 +40,7 @@ int main(int argc, char **argv) {
     if (dt > cycleDelay) {
       lastCycleTime = currentTime;
 
-      for (int i = 0; i < 11; i++) {
+      for (int i = 0; i < cyclesPerFrame; i++) {
         chip8.Cycle();
       }
 
