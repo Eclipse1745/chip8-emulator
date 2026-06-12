@@ -19,18 +19,18 @@ make
 ## Usage
 
 ```bash
-./main <scale> <cycle_delay_ms> <rom>
+./main <scale> <cycles per frame> <rom>
 ```
 
 | Argument | Description |
 |---|---|
 | `scale` | Window scale factor (e.g. `10` = 640x320) |
-| `cycle_delay_ms` | Delay between cycles in milliseconds (e.g. `2`) |
+| `cycles_per_frame` | Number of CPU cycles to run per frame (e.g. `12`)|
 | `rom` | Path to a `.ch8` ROM file |
 
 **Example:**
 ```bash
-./main 10 2 'Tetris.ch8'
+./main 10 12 'Tetris.ch8'
 ```
 
 ## Keypad
