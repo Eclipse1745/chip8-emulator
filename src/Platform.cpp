@@ -5,7 +5,7 @@ Platform::Platform(char const *title, int windowWidth, int windowHeight,
     : winWidth(windowWidth), winHeight(windowHeight) {
   InitWindow(windowWidth, windowHeight, title);
   SetTargetFPS(60);
-
+  InitAudioDevice();
   Image image = GenImageColor(textureWidth, textureHeight, BLANK);
   texture = LoadTextureFromImage(image);
   UnloadImage(image);
@@ -13,6 +13,7 @@ Platform::Platform(char const *title, int windowWidth, int windowHeight,
 
 Platform::~Platform() {
   UnloadTexture(texture);
+  CloseAudioDevice();
   CloseWindow();
 }
 

@@ -22,6 +22,11 @@ int main(int argc, char **argv) {
   Platform platform("Chip-8 Emulator", windowWidth, windowHeight, SCREEN_WIDTH,
                     SCREEN_HEIGHT);
 
+  Sound beep = LoadSound("beep.wav");
+  if (beep.stream.buffer == NULL) {
+    std::cerr << "Failed to load beep.wav\n";
+  }
+
   Chip8 chip8;
   chip8.initialize();
   chip8.LoadROM(romFilename);
@@ -45,9 +50,14 @@ int main(int argc, char **argv) {
       }
 
       chip8.TickTimers();
+      if (chip8.soundTimer > 0) {
+        if (!IsSoundPlaying(beep)) {
+          PlaySound(beep);
+        }
+      }
       platform.Update(chip8.video);
     }
   }
-
+  UnloadSound(beep);
   return 0;
 }
